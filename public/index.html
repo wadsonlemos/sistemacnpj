@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de CNPJ - Data Engine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="ph-fill ph-database"></i>
+                <h1>Data Engine <span>CNPJ</span></h1>
+            </div>
+            <p>Filtro avançado de empresas por região e atividade</p>
+        </header>
+
+        <main>
+            <div class="search-panel glass-panel">
+                <form id="search-form" class="search-form">
+                    <div class="input-group">
+                        <label for="uf"><i class="ph ph-map-pin"></i> Estado (UF)</label>
+                        <select id="uf" name="uf">
+                            <option value="">Todos os Estados</option>
+                            <option value="GO">Goiás (GO)</option>
+                            <option value="DF">Distrito Federal (DF)</option>
+                            <option value="TO">Tocantins (TO)</option>
+                            <option value="SE">Sergipe (SE)</option>
+                            <option value="AL">Alagoas (AL)</option>
+                            <option value="RN">Rio Grande do Norte (RN)</option>
+                            <option value="PA">Pará (PA)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="categoria"><i class="ph ph-briefcase"></i> Segmento</label>
+                        <select id="categoria" name="categoria">
+                            <option value="">Todos os Segmentos</option>
+                            <option value="INDUSTRIA">Indústria</option>
+                            <option value="COMERCIO">Comércio</option>
+                            <option value="CONSTRUCAO">Construção</option>
+                            <option value="AGROPECUARIA">Agropecuária</option>
+                            <option value="SERVICOS">Serviços</option>
+                            <option value="OUTROS">Outros</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group search-box">
+                        <label for="busca"><i class="ph ph-magnifying-glass"></i> Palavra-chave</label>
+                        <input type="text" id="busca" name="busca" placeholder="Nome Fantasia, CNPJ...">
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        <i class="ph ph-funnel"></i>
+                        Filtrar
+                    </button>
+                </form>
+            </div>
+
+            <div class="results-container glass-panel">
+                <div class="results-header">
+                    <h2>Resultados Encontrados</h2>
+                    <span id="total-results" class="badge">0 empresas</span>
+                </div>
+                
+                <div class="table-wrapper">
+                    <table id="results-table">
+                        <thead>
+                            <tr>
+                                <th>CNPJ</th>
+                                <th>Nome Fantasia</th>
+                                <th>UF</th>
+                                <th>Setor</th>
+                                <th>CNAE</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-body">
+                            <tr class="empty-state">
+                                <td colspan="5">
+                                    <div class="empty-content">
+                                        <i class="ph ph-magnifying-glass"></i>
+                                        <p>Faça uma busca para ver os resultados</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button id="prev-page" class="btn-icon" disabled><i class="ph ph-caret-left"></i></button>
+                    <span id="page-info">Página 1</span>
+                    <button id="next-page" class="btn-icon" disabled><i class="ph ph-caret-right"></i></button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loader Overlay -->
+    <div id="loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
